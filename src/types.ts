@@ -38,6 +38,7 @@ export interface AppSettings {
 export interface ProgressStore {
   version: 1;
   cards: Record<string, CardProgress>;
+  grammar?: Record<string, CardProgress>;
   stats: DailyStats;
   settings: AppSettings;
 }
@@ -45,4 +46,31 @@ export interface ProgressStore {
 export interface QueueItem {
   cardId: string;
   kind: PromptKind;
+}
+
+export interface GrammarExample {
+  jp: string;
+  reading: string;
+  en: string;
+}
+
+export interface GrammarQuestion {
+  id: string;
+  format: "fill" | "star";
+  prompt: string;
+  choices: [string, string, string, string];
+  correctIndex: number;
+  solution: string;
+  fullSentence: string;
+}
+
+export interface GrammarLesson {
+  id: string;
+  pattern: string;
+  title: string;
+  formation: string;
+  summary: string;
+  examTrap: string;
+  examples: GrammarExample[];
+  questions: GrammarQuestion[];
 }

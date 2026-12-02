@@ -1,20 +1,23 @@
 import { describe, expect, it } from "vitest";
 import type { IncomingMessage } from "node:http";
 import deckData from "../../data/n4-cards.json";
+import grammarData from "../../data/n4-grammar.json";
 import {
   createSessionCookie,
   isAuthenticated,
   verifyPassword,
 } from "../../api/_auth";
-import type { Card } from "../types";
+import type { Card, GrammarLesson } from "../types";
 import {
   applyReviewResult,
   computeNextReviewAt,
   createEmptyProgressStore,
   getDueCards,
+  getDueGrammarLessons,
   getNewLessons,
   getStudyDateKey,
   graduateLessonCard,
+  normalizeProgressStore,
   rolloverDailyStats,
 } from "./srs";
 import { convertLiveKana, gradeMeaning, gradeReading } from "./grading";
@@ -210,5 +213,75 @@ describe("Vercel Password Auth", () => {
     const tampered = `${cookieHeader.slice(0, -1)}${cookieHeader.endsWith("a") ? "b" : "a"}`;
     expect(isAuthenticated({ headers: { cookie: tampered } } as IncomingMessage)).toBe(false);
     expect(isAuthenticated({ headers: {} } as IncomingMessage)).toBe(false);
+  });
+});
+
+describe("N4 Grammar Deck & Older JSON Backward Compatibility", () => {
+  it("normalizes older v1 progress.json without grammar field while preserving cards", () => {
+    const now = new Date(2026, 11, 2, 16, 0, 0, 0).getTime();
+    const legacyJson = {
+      version: 1 as const,
+      cards: {
+        k_会: {
+          cardId: "k_会",
+          stage: 3,
+          nextReviewAt: now - 1000,
+          correctStreak: 3,
+          totalReviews: 3,
+          totalWrong: 0,
+          lastReviewedAt: now - 86400000,
+        },
+      },
+      stats: {
+        date: getStudyDateKey(now),
+        lessonsDone: 5,
+        reviewsDone: 8,
+        streak: 4,
+      },
+      settings: { dailyNewLimit: 10 },
+    };
+
+    const normalized = normalizeProgressStore(legacyJson, now);
+    expect(normalized.cards["k_会"].stage).toBe(3);
+    expect(normalized.grammar).toEqual({});
+    expect(normalized.stats.streak).toBe(4);
+    expect(normalized.settings.theme).toBe("light");
+  });
+
+  it("validates n4-grammar.json integrity and separate due grammar selection", () => {
+    const lessons = grammarData as GrammarLesson[];
+    expect(lessons.length).toBeGreaterThanOrEqual(15);
+
+    const lessonIds = new Set<string>();
+    const qIds = new Set<string>();
+    for (const lesson of lessons) {
+      expect(lessonIds.has(lesson.id)).toBe(false);
+      lessonIds.add(lesson.id);
+      expect(lesson.questions.length).toBeGreaterThanOrEqual(2);
+      for (const q of lesson.questions) {
+        expect(qIds.has(q.id)).toBe(false);
+        qIds.add(q.id);
+        expect(q.choices).toHaveLength(4);
+        expect(q.correctIndex).toBeGreaterThanOrEqual(0);
+        expect(q.correctIndex).toBeLessThan(4);
+        expect(q.solution.length).toBeGreaterThan(10);
+      }
+    }
+
+    const now = Date.now();
+    const grammarProgress = {
+      [lessons[0].id]: {
+        cardId: lessons[0].id,
+        stage: 1,
+        nextReviewAt: now - 500,
+        correctStreak: 1,
+        totalReviews: 1,
+        totalWrong: 0,
+        lastReviewedAt: now - 10000,
+      },
+    };
+    expect(getDueGrammarLessons(lessons, grammarProgress, now).map((l) => l.id)).toEqual([
+      lessons[0].id,
+    ]);
   });
 });

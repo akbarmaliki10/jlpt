@@ -1,0 +1,514 @@
+[
+  {
+    "id": "g_teshimau",
+    "pattern": "〜てしまう",
+    "title": "Completion / Regret",
+    "formation": "Verb て-form + しまう (past: てしまった / casual: 〜ちゃう)",
+    "summary": "Expresses either (1) completely finishing an action or (2) doing something accidentally / with regret.",
+    "examTrap": "JLPT N4 often pairs 〜てしまった with words like うっかり (accidentally), わすれて (forgot), or ぜんぶ (all).",
+    "examples": [
+      { "jp": "電車にかさを忘れてしまいました。", "reading": "でんしゃにかさをわすれてしまいました。", "en": "I accidentally left my umbrella on the train." },
+      { "jp": "その本はもう全部読んでしまった。", "reading": "そのほんはもうぜんぶよんでしまった。", "en": "I have already finished reading that entire book." }
+    ],
+    "questions": [
+      {
+        "id": "q_teshimau_1",
+        "format": "fill",
+        "prompt": "うっかり大事なメールを消して＿＿＿。",
+        "choices": ["しまいました", "おきました", "みました", "あげました"],
+        "correctIndex": 0,
+        "solution": "うっかり (accidentally) signals unintended regret, which matches 〜てしまいました. 〜ておきました means doing in advance, 〜てみました means trying, and 〜てあげました means doing for someone.",
+        "fullSentence": "うっかりだいじなメールをけしてしまいました。"
+      },
+      {
+        "id": "q_teshimau_2",
+        "format": "star",
+        "prompt": "きのう買ったケーキを ＿ ＿ ★ ＿ 。",
+        "choices": ["全部", "食べて", "一人で", "しまった"],
+        "correctIndex": 1,
+        "solution": "Order: 一人で (3) 全部 (1) 食べて (2) しまった (4) → 「一人で全部食べてしまった」. The ★ position (3rd slot) is 「食べて」.",
+        "fullSentence": "きのうかったケーキをひとりでぜんぶたべてしまった。"
+      }
+    ]
+  },
+  {
+    "id": "g_koto_ga_dekiru",
+    "pattern": "〜ことができる",
+    "title": "Ability / Possibility",
+    "formation": "Verb dictionary form + ことができる (or Noun + ができる)",
+    "summary": "States that someone has the ability to do something or that an action is permitted/possible in a situation.",
+    "examTrap": "Always use the verb's dictionary form before ことができる — never て-form or ます-stem.",
+    "examples": [
+      { "jp": "この図書館では本を五冊まで借りることができます。", "reading": "このとしょかんではほんをごさつまでかりることができます。", "en": "At this library, you can borrow up to five books." },
+      { "jp": "妹はピアノをひくことができます。", "reading": "いもうとはピアノをひくことができます。", "en": "My younger sister can play the piano." }
+    ],
+    "questions": [
+      {
+        "id": "q_dekiru_1",
+        "format": "fill",
+        "prompt": "ここで写真を撮る＿＿＿ができますか。",
+        "choices": ["こと", "もの", "ため", "よう"],
+        "correctIndex": 0,
+        "solution": "The set pattern for ability/permission is Verb(dict) + ことができる. もの refers to tangible things, ため is purpose, and よう is manner/goal.",
+        "fullSentence": "ここでしゃしんをとることができますか。"
+      },
+      {
+        "id": "q_dekiru_2",
+        "format": "fill",
+        "prompt": "日本語の新聞を＿＿＿ことができます。",
+        "choices": ["読み", "読んで", "読む", "読んだ"],
+        "correctIndex": 2,
+        "solution": "ことができる requires the dictionary form (読む). ます-stem (読み), て-form (読んで), and た-form (読んだ) are ungrammatical here.",
+        "fullSentence": "にほんごのしんぶんをよむことができます。"
+      }
+    ]
+  },
+  {
+    "id": "g_souda_appear",
+    "pattern": "〜そうだ (Appearance)",
+    "title": "Looks like / About to",
+    "formation": "V-ます stem / い-adj (drop い) / な-adj stem + そうだ (Exception: いい → よさそうだ, ない → なさそうだ)",
+    "summary": "Expresses a direct visual impression ('looks delicious') or something about to happen ('looks like it's going to rain').",
+    "examTrap": "Watch the irregular forms いい → よさそうだ and ない → なさそうだ, and don't confuse V-stem + そうだ (looks like) with Plain-form + そうだ (hearsay).",
+    "examples": [
+      { "jp": "今にも雨が降りそうです。", "reading": "いまにもあめがふりそうです。", "en": "It looks like it's about to rain any minute." },
+      { "jp": "この店は料理がとてもおいしそうだ。", "reading": "このみせはりょうりがとてもおいしそうだ。", "en": "The food at this restaurant looks very delicious." }
+    ],
+    "questions": [
+      {
+        "id": "q_souda_app_1",
+        "format": "fill",
+        "prompt": "空が暗くなってきた。もうすぐ雨が＿＿＿そうだ。",
+        "choices": ["降る", "降り", "降って", "降った"],
+        "correctIndex": 1,
+        "solution": "Appearance/imminent event uses the ます-stem (降り + そうだ). 降るそうだ (dictionary form) would mean hearsay ('I heard it will rain'), which doesn't fit visual observation of dark clouds.",
+        "fullSentence": "そらがくらくなってきた。もうすぐあめがふりそうだ。"
+      },
+      {
+        "id": "q_souda_app_2",
+        "format": "fill",
+        "prompt": "あの新しいパソコンはとても使い＿＿＿そうです。",
+        "choices": ["よく", "いい", "よさ", "よかった"],
+        "correctIndex": 2,
+        "solution": "いい is irregular before appearance そうだ and becomes よさそうだ (使いよさそうです = looks easy/good to use).",
+        "fullSentence": "あのあたらしいパソコンはとてもつかいよさそうです。"
+      }
+    ]
+  },
+  {
+    "id": "g_souda_hearsay",
+    "pattern": "〜そうだ (Hearsay)",
+    "title": "I heard that...",
+    "formation": "Plain form (V / い-adj / な-adj + だ / N + だ) + そうだ",
+    "summary": "Reports information heard from another source (news, weather forecast, a friend). Often paired with 〜によると.",
+    "examTrap": "Hearsay そうだ ALWAYS takes plain form (including だ after nouns and な-adjectives). Never drop い from い-adjectives here.",
+    "examples": [
+      { "jp": "天気予報によると、明日は寒いそうです。", "reading": "てんきよほうによると、あしたはさむいそうです。", "en": "According to the weather forecast, I heard it will be cold tomorrow." },
+      { "jp": "田中さんは来月日本へ帰るそうだ。", "reading": "たなかさんはらいげつにほんへかえるそうだ。", "en": "I heard Tanaka is going back to Japan next month." }
+    ],
+    "questions": [
+      {
+        "id": "q_souda_hear_1",
+        "format": "fill",
+        "prompt": "ニュースによると、来週は電車が＿＿＿そうです。",
+        "choices": ["止まり", "止まる", "止まって", "止まろう"],
+        "correctIndex": 1,
+        "solution": "ニュースによると (according to the news) signals hearsay, which requires plain form (止まる + そうです), not the ます-stem (止まり).",
+        "fullSentence": "ニュースによると、らいしゅうはでんしゃがとまるそうです。"
+      },
+      {
+        "id": "q_souda_hear_2",
+        "format": "fill",
+        "prompt": "友達の話では、あの映画はとても＿＿＿そうだ。",
+        "choices": ["有名", "有名な", "有名だ", "有名さ"],
+        "correctIndex": 2,
+        "solution": "With な-adjectives and nouns, hearsay そうだ requires だ in plain form: 有名だそうだ ('I heard it's famous'). 有名そうだ (without だ) means 'looks famous'.",
+        "fullSentence": "ともだちのはなしでは、あのえいがはとてもゆうめいだそうだ。"
+      }
+    ]
+  },
+  {
+    "id": "g_temiru",
+    "pattern": "〜てみる",
+    "title": "Try doing something",
+    "formation": "Verb て-form + みる",
+    "summary": "Means trying an action to see what happens or how it feels (not 'try hard' — that's ようとする / 頑張る).",
+    "examTrap": "Don't confuse 〜てみる (try and see) with 〜ておく (do in advance) or 〜てしまう (finish/regret).",
+    "examples": [
+      { "jp": "このくつをはいてみてもいいですか。", "reading": "このくつをはいてみてもいいですか。", "en": "May I try on these shoes?" },
+      { "jp": "おいしいかどうか、食べてみました。", "reading": "おいしいかどうか、たべてみました。", "en": "I tried eating it to see if it was delicious." }
+    ],
+    "questions": [
+      {
+        "id": "q_temiru_1",
+        "format": "fill",
+        "prompt": "サイズが合うかどうか、このシャツを着て＿＿＿。",
+        "choices": ["おきます", "みます", "しまいます", "いきます"],
+        "correctIndex": 1,
+        "solution": "サイズが合うかどうか (to see if the size fits) calls for 〜てみる (try on and see).",
+        "fullSentence": "サイズがあうかどうか、このシャツをきてみます。"
+      },
+      {
+        "id": "q_temiru_2",
+        "format": "star",
+        "prompt": "日本の料理を ＿ ＿ ★ ＿ と思います。",
+        "choices": ["作って", "自分で", "みたい", "一度"],
+        "correctIndex": 0,
+        "solution": "Order: 一度 (4) 自分で (2) 作って (1) みたい (3) → 「一度自分で作ってみたいと思います」. The ★ (3rd slot) is 「作って」.",
+        "fullSentence": "にほんのりょうりをいちどじぶんでつくってみたいとおもいます。"
+      }
+    ]
+  },
+  {
+    "id": "g_tara",
+    "pattern": "〜たら",
+    "title": "If / When (Conditional)",
+    "formation": "Plain past form (た-form) + ら (い-adj: 〜かったら, な-adj/N: 〜だったら)",
+    "summary": "The most versatile conditional in Japanese: works for 'if', 'when/after' (one-time future event), and requests/invitations.",
+    "examTrap": "Unlike 〜と or 〜ば, 〜たら can freely be followed by volition, requests (〜てください), and invitations (〜ましょう).",
+    "examples": [
+      { "jp": "駅に着いたら、電話してください。", "reading": "えきについたら、でんわしてください。", "en": "When you arrive at the station, please call me." },
+      { "jp": "時間があったら、映画を見に行きませんか。", "reading": "じかんがあったら、えいがをみにいきませんか。", "en": "If you have time, shall we go see a movie?" }
+    ],
+    "questions": [
+      {
+        "id": "q_tara_1",
+        "format": "fill",
+        "prompt": "宿題が＿＿＿、ゲームをしてもいいですよ。",
+        "choices": ["終わったら", "終わると", "終われば", "終わるなら"],
+        "correctIndex": 0,
+        "solution": "For a one-time sequential action followed by permission (〜てもいい), 〜たら (終わったら = once you finish) is the natural choice. 〜と cannot take permission/requests.",
+        "fullSentence": "しゅくだいがおわったら、ゲームをしてもいいですよ。"
+      },
+      {
+        "id": "q_tara_2",
+        "format": "fill",
+        "prompt": "あした＿＿＿、公園を散歩しましょう。",
+        "choices": ["晴れだたら", "晴れたら", "晴れるたら", "晴れかったら"],
+        "correctIndex": 1,
+        "solution": "晴れる is a ru-verb: its past form is 晴れた + ら → 晴れたら. 晴れかったら wrongly treats it as an い-adjective.",
+        "fullSentence": "あしたはれたら、こうえんをさんぽしましょう。"
+      }
+    ]
+  },
+  {
+    "id": "g_ba",
+    "pattern": "〜ば",
+    "title": "If (General / Hypothetical)",
+    "formation": "V-u → e + ば (行く → 行けば, 食べる → 食べれば) / い-adj: drop い + ければ",
+    "summary": "Expresses a general condition ('if A, then B naturally follows') or advice ('〜ばいい').",
+    "examTrap": "Remember the pattern 〜ばいいですか ('what should I do?') and irregular いい → よければ. Avoid requests after action-verb 〜ば with the same subject.",
+    "examples": [
+      { "jp": "毎日練習すれば、日本語が上手になります。", "reading": "まいにちれんしゅうすれば、にほんごがじょうずになります。", "en": "If you practice every day, your Japanese will improve." },
+      { "jp": "わからない時は先生に聞けばいいです。", "reading": "わからないときはせんせいにきけばいいです。", "en": "When you don't understand, you can just ask the teacher." }
+    ],
+    "questions": [
+      {
+        "id": "q_ba_1",
+        "format": "fill",
+        "prompt": "漢字は毎日書＿＿＿、だんだん覚えられる。",
+        "choices": ["けば", "くば", "きば", "かば"],
+        "correctIndex": 0,
+        "solution": "Godan verb 書く changes u → e + ば: 書く → 書けば.",
+        "fullSentence": "かんじはまいにちかけば、だんだんおぼえられる。"
+      },
+      {
+        "id": "q_ba_2",
+        "format": "fill",
+        "prompt": "もっと＿＿＿ば、このカバンを買うのに。",
+        "choices": ["安い", "安けれ", "安かっ", "安くて"],
+        "correctIndex": 1,
+        "solution": "い-adjectives drop い and add ければ: 安い → 安ければ ('if it were cheaper').",
+        "fullSentence": "もっとやすければ、このカバンをかうのに。"
+      }
+    ]
+  },
+  {
+    "id": "g_nara",
+    "pattern": "〜なら",
+    "title": "If (Context / Recommendation)",
+    "formation": "Noun / な-adj stem / Plain V / い-adj + なら",
+    "summary": "Used when picking up a topic or condition mentioned by someone else ('If you're going to Kyoto, ...' / 'Speaking of ramen, ...').",
+    "examTrap": "Unlike 〜たら (after A happens, do B), 〜なら can mean 'BEFORE doing A, do B' (e.g., 日本へ行くなら、この本を読んでおくといい).",
+    "examples": [
+      { "jp": "京都へ行くなら、秋が一番きれいですよ。", "reading": "きょうとへいくなら、あきがいちばんきれいですよ。", "en": "If you're going to Kyoto, autumn is the prettiest." },
+      { "jp": "安いパソコンなら、あの店がいいと思います。", "reading": "やすいパソコンなら、あのみせがいいとおもいます。", "en": "If it's a cheap PC you want, I think that shop is good." }
+    ],
+    "questions": [
+      {
+        "id": "q_nara_1",
+        "format": "fill",
+        "prompt": "A「来月北海道へ行くんです。」 B「北海道へ行く＿＿＿、暖かい服を持って行ったほうがいいですよ。」",
+        "choices": ["たら", "と", "なら", "のに"],
+        "correctIndex": 2,
+        "solution": "Because you pack warm clothes BEFORE going (responding to A's plan), 〜なら is required. 行ったら would mean 'after arriving in Hokkaido, bring clothes', which is backwards.",
+        "fullSentence": "ほっかいどうへいくなら、あたたかいふくをもっていったほうがいいですよ。"
+      },
+      {
+        "id": "q_nara_2",
+        "format": "fill",
+        "prompt": "日本の歴史の本＿＿＿、図書館の二階にありますよ。",
+        "choices": ["なら", "ば", "と", "ても"],
+        "correctIndex": 0,
+        "solution": "Nouns connect directly to なら to give topic-based advice/recommendations ('If you're looking for Japanese history books...').",
+        "fullSentence": "にほんのれきしのほんなら、としょかんのにかいにありますよ。"
+      }
+    ]
+  },
+  {
+    "id": "g_noni",
+    "pattern": "〜のに",
+    "title": "Even though / Despite",
+    "formation": "Plain form (な-adj + な / Noun + な) + のに",
+    "summary": "Connects two clauses where the result is surprising, frustrating, or contrary to expectation.",
+    "examTrap": "Nouns and な-adjectives MUST take な before のに (雨なのに, 静かなのに). Also, 〜のに cannot be followed by commands or requests.",
+    "examples": [
+      { "jp": "一生懸命勉強したのに、試験に落ちてしまった。", "reading": "いっしょうけんめいべんきょうしたのに、しけんにおちてしまった。", "en": "Even though I studied really hard, I failed the exam." },
+      { "jp": "日曜日なのに、会社へ行かなければならない。", "reading": "にちようびなのに、かいしゃへいかなければならない。", "en": "Even though it's Sunday, I have to go to the company." }
+    ],
+    "questions": [
+      {
+        "id": "q_noni_1",
+        "format": "fill",
+        "prompt": "約束した＿＿＿、彼は来ませんでした。",
+        "choices": ["から", "ので", "のに", "ために"],
+        "correctIndex": 2,
+        "solution": "The second clause ('he didn't come') contradicts the expectation of 'we promised', so 〜のに (even though) fits. から/ので mean 'because'.",
+        "fullSentence": "やくそくしたのに、かれはきませんでした。"
+      },
+      {
+        "id": "q_noni_2",
+        "format": "fill",
+        "prompt": "今日は休み＿＿＿、朝から忙しいです。",
+        "choices": ["のに", "だのに", "なのに", "ののに"],
+        "correctIndex": 2,
+        "solution": "休み is a noun, so it requires な before のに → 休みなのに.",
+        "fullSentence": "きょうはやすみなのに、あさからいそがしいです。"
+      }
+    ]
+  },
+  {
+    "id": "g_tameni",
+    "pattern": "〜ために",
+    "title": "In order to / For the sake of",
+    "formation": "Volitional Verb (dict form) + ために / Noun + のために",
+    "summary": "Expresses a clear conscious purpose ('in order to') or beneficiary ('for someone').",
+    "examTrap": "Before ために, the verb must be a controllable/volitional action and both clauses share the same subject. For non-volitional goals (like わかる, 聞こえる, 忘れない), use 〜ように instead!",
+    "examples": [
+      { "jp": "留学するために、アルバイトをしています。", "reading": "りゅうがくするために、アルバイトをしています。", "en": "I'm working a part-time job in order to study abroad." },
+      { "jp": "家族のために、毎日料理を作ります。", "reading": "かぞくのために、まいにちりょうりをつくります。", "en": "I cook every day for my family." }
+    ],
+    "questions": [
+      {
+        "id": "q_tameni_1",
+        "format": "fill",
+        "prompt": "新しいパソコンを買う＿＿＿、お金をためています。",
+        "choices": ["ように", "ために", "のに", "そうに"],
+        "correctIndex": 1,
+        "solution": "買う (to buy) is a deliberate, controllable action with the same subject ('I'), so ために ('in order to') is exact.",
+        "fullSentence": "あたらしいパソコンをかうために、おかねをためています。"
+      },
+      {
+        "id": "q_tameni_2",
+        "format": "fill",
+        "prompt": "健康＿＿＿、毎日歩いています。",
+        "choices": ["ために", "のため", "のために", "ように"],
+        "correctIndex": 2,
+        "solution": "Nouns connect to ために with の: 健康のために ('for my health').",
+        "fullSentence": "けんこうのために、まいにちあるいています。"
+      }
+    ]
+  },
+  {
+    "id": "g_youni",
+    "pattern": "〜ように",
+    "title": "So that (Goal / State)",
+    "formation": "Non-volitional / Potential / Negative Verb (ない) + ように",
+    "summary": "Expresses a desired state or outcome you can't directly force (e.g., 'so that I don't forget', 'so everyone can hear').",
+    "examTrap": "Classic JLPT N4 contrast: 忘れないように (negative → ように) vs 買うために (volitional → ために). Potential verbs (話せる, 聞こえる) always take ように, NOT ために!",
+    "examples": [
+      { "jp": "忘れないように、メモを書きました。", "reading": "わすれないように、メモをかきました。", "en": "I wrote a memo so that I wouldn't forget." },
+      { "jp": "後ろの人にも聞こえるように、大きい声で話した。", "reading": "うしろのひとにもきこえるように、おおきいこえではなした。", "en": "I spoke loudly so that people in the back could hear too." }
+    ],
+    "questions": [
+      {
+        "id": "q_youni_1",
+        "format": "fill",
+        "prompt": "遅刻しない＿＿＿、早く家を出ました。",
+        "choices": ["ために", "ように", "のに", "ことに"],
+        "correctIndex": 1,
+        "solution": "Negative goals (〜ない = so as not to be late) take ように, never ために.",
+        "fullSentence": "ちこくしないように、はやくいえをでました。"
+      },
+      {
+        "id": "q_youni_2",
+        "format": "fill",
+        "prompt": "日本語が上手に話せる＿＿＿、毎日練習しています。",
+        "choices": ["ために", "のに", "ように", "そうに"],
+        "correctIndex": 2,
+        "solution": "話せる is a potential verb (non-volitional state of being able to speak), which requires ように rather than ために.",
+        "fullSentence": "にほんごがじょうずにはなせるように、まいにちれんしゅうしています。"
+      }
+    ]
+  },
+  {
+    "id": "g_ageru_kureru_morau",
+    "pattern": "〜てあげる / くれる / もらう",
+    "title": "Giving & Receiving Favors",
+    "formation": "Verb て-form + あげる (I do for them) / くれる (they do for me) / もらう (I receive from them)",
+    "summary": "Tracks WHO does the favor and WHO benefits. Always check the subject (は/が) and partner (に)!",
+    "examTrap": "If the giver is someone else and the receiver is 私 (me/my family), NEVER use あげる — you must use くれる (when giver is subject) or もらう (when I am subject).",
+    "examples": [
+      { "jp": "友達が駅まで送ってくれました。", "reading": "ともだちがえきまでおくってくれました。", "en": "My friend kindly drove/walked me to the station." },
+      { "jp": "私は先生に漢字を教えてもらいました。", "reading": "わたしはせんせいにかんじをおしえてもらいました。", "en": "I had the teacher teach me kanji." }
+    ],
+    "questions": [
+      {
+        "id": "q_give_1",
+        "format": "fill",
+        "prompt": "兄が私に自転車を貸して＿＿＿。",
+        "choices": ["あげました", "くれました", "もらいました", "おきました"],
+        "correctIndex": 1,
+        "solution": "Subject is 兄 (older brother) doing a favor for 私 (me). When someone does something for you and they are the subject, use 〜てくれました.",
+        "fullSentence": "あにがわたしにじてんしゃをかしてくれました。"
+      },
+      {
+        "id": "q_give_2",
+        "format": "fill",
+        "prompt": "私は友達＿＿＿空港まで迎えに来てもらいました。",
+        "choices": ["が", "を", "に", "で"],
+        "correctIndex": 2,
+        "solution": "With 〜てもらう, the receiver is the subject (私は) and the person who did the favor is marked with に (or から): 友達に来てもらいました.",
+        "fullSentence": "わたしはともだちにくうこうまでむかえにきてもらいました。"
+      }
+    ]
+  },
+  {
+    "id": "g_teoku",
+    "pattern": "〜ておく",
+    "title": "Do in Advance / Leave as Is",
+    "formation": "Verb て-form + おく (casual: 〜とく)",
+    "summary": "Doing something beforehand as preparation for a future event, OR leaving something in its current state.",
+    "examTrap": "Look for preparation clues like 前に (before), 会議 (meeting), 旅行 (trip), or 客が来る (guests are coming).",
+    "examples": [
+      { "jp": "旅行の前にホテルを予約しておきます。", "reading": "りょこうのまえにホテルをよやくしておきます。", "en": "I will book the hotel in advance before the trip." },
+      { "jp": "暑いから、窓を開けておいてください。", "reading": "あついから、まどをあけておいてください。", "en": "Because it's hot, please leave the window open." }
+    ],
+    "questions": [
+      {
+        "id": "q_teoku_1",
+        "format": "fill",
+        "prompt": "明日の会議のために、資料を準備して＿＿＿。",
+        "choices": ["おきました", "しまいました", "みました", "きました"],
+        "correctIndex": 0,
+        "solution": "明日の会議のために (for tomorrow's meeting) clearly signals preparation in advance → 〜ておきました.",
+        "fullSentence": "あしたのかいぎのために、しりょうをじゅんびしておきました。"
+      },
+      {
+        "id": "q_teoku_2",
+        "format": "star",
+        "prompt": "友達が来る前に ＿ ＿ ★ ＿ と思います。",
+        "choices": ["冷たい", "買って", "飲み物を", "おこう"],
+        "correctIndex": 1,
+        "solution": "Order: 冷たい (1) 飲み物を (3) 買って (2) おこう (4) → 「冷たい飲み物を買っておこうと思います」. The ★ (3rd slot) is 「買って」.",
+        "fullSentence": "ともだちがくるまえにつめたいのみものをかっておこうとおもいます。"
+      }
+    ]
+  },
+  {
+    "id": "g_passive",
+    "pattern": "受身形 (Passive 〜られる)",
+    "title": "Passive Voice / Suffering Passive",
+    "formation": "Godan: u → a + れる (踏む → 踏まれる) / Ichidan: る → られる (食べる → 食べられる) / する → される / 来る → 来られる",
+    "summary": "Used when the subject receives an action, including Japanese 'suffering passive' where someone else's action negatively affects you (e.g. getting rained on).",
+    "examTrap": "The doer of the passive action is marked with に (先生にほめられた / 雨に降られた). Don't mark the doer with を!",
+    "examples": [
+      { "jp": "電車の中で足をふまれました。", "reading": "でんしゃのなかであしをふまれました。", "en": "I got my foot stepped on in the train." },
+      { "jp": "帰り道で雨に降られてしまった。", "reading": "かえりみちであめにふられてしまった。", "en": "I got caught in the rain on my way home." }
+    ],
+    "questions": [
+      {
+        "id": "q_passive_1",
+        "format": "fill",
+        "prompt": "テストでいい点を取って、先生に＿＿＿。",
+        "choices": ["ほめました", "ほめられました", "ほめさせました", "ほめてあげました"],
+        "correctIndex": 1,
+        "solution": "先生に marks the agent performing the praise on the speaker, requiring the passive form ほめられました ('I was praised by the teacher').",
+        "fullSentence": "テストでいいてんをとって、せんせいにほめられました。"
+      },
+      {
+        "id": "q_passive_2",
+        "format": "fill",
+        "prompt": "弟に私のケーキを食べ＿＿＿。",
+        "choices": ["れた", "られた", "させた", "てあげた"],
+        "correctIndex": 1,
+        "solution": "食べる is an ichidan (ru-) verb, so its passive drops る and adds られる → 食べられた ('my cake was eaten by my younger brother').",
+        "fullSentence": "おとうとにわたしのケーキをたべられた。"
+      }
+    ]
+  },
+  {
+    "id": "g_causative",
+    "pattern": "使役形 (Causative 〜させる)",
+    "title": "Make / Let Someone Do",
+    "formation": "Godan: u → a + せる (行く → 行かせる) / Ichidan: る → させる (食べる → 食べさせる) / する → させる / 来る → 来させる",
+    "summary": "Expresses making or letting someone do an action. Combine with 〜てください (〜させてください) to politely ask permission ('Please let me...').",
+    "examTrap": "〜させてください ('please let me do X') is one of the highest-frequency JLPT N4 patterns — check the verb conjugation carefully (休む → 休ませてください).",
+    "examples": [
+      { "jp": "頭が痛いので、今日は早く帰らせてください。", "reading": "あたまがいたいので、きょうははやくかえらせてください。", "en": "I have a headache, so please let me go home early today." },
+      { "jp": "母は毎日子供に野菜を食べさせます。", "reading": "はははまいにちこどもにやさいをたべさせます。", "en": "My mother makes the children eat vegetables every day." }
+    ],
+    "questions": [
+      {
+        "id": "q_causative_1",
+        "format": "fill",
+        "prompt": "病気なので、明日は会社を＿＿＿ください。",
+        "choices": ["休まれて", "休ませて", "休んで", "休めて"],
+        "correctIndex": 1,
+        "solution": "Asking permission to take a day off uses causative + てください: 休む (godan) → 休ませる → 休ませてください ('Please let me take leave').",
+        "fullSentence": "びょうきなので、あしたはかいしゃをやすませてください。"
+      },
+      {
+        "id": "q_causative_2",
+        "format": "fill",
+        "prompt": "先生は学生に漢字を十回＿＿＿。",
+        "choices": ["書かれた", "書かせた", "書けた", "書いた"],
+        "correctIndex": 1,
+        "solution": "先生は (teacher) makes 学生に (students) write kanji 10 times → godan causative 書く → 書かせる (書かせた).",
+        "fullSentence": "せんせいはがくせいにかんじをじゅっかいかかせた。"
+      }
+    ]
+  },
+  {
+    "id": "g_nakereba",
+    "pattern": "〜なければならない / 〜なくてもいい",
+    "title": "Must vs. Don't Have To",
+    "formation": "V-ない (drop い) + ければならない (must) / + くてもいい (don't have to)",
+    "summary": "Contrasts obligation ('must do') with lack of obligation ('don't have to do').",
+    "examTrap": "Don't confuse 〜なくてもいい ('you don't have to') with 〜てはいけない ('you must not / forbidden') — JLPT N4 loves testing this exact pair!",
+    "examples": [
+      { "jp": "明日早いから、もう寝なければなりません。", "reading": "あしたはやいから、もうねなければなりません。", "en": "I have an early morning tomorrow, so I must go to bed now." },
+      { "jp": "明日は休みだから、早く起きなくてもいいです。", "reading": "あしたはやすみだから、はやくおきなくてもいいです。", "en": "Tomorrow is a holiday, so you don't have to wake up early." }
+    ],
+    "questions": [
+      {
+        "id": "q_must_1",
+        "format": "fill",
+        "prompt": "この部屋に入る時は、くつを＿＿＿。",
+        "choices": ["脱がなくてもいいです", "脱がなければなりません", "脱いではいけません", "脱ぐことができます"],
+        "correctIndex": 1,
+        "solution": "Context describes a rule/requirement when entering the room: 'must take off shoes' → 脱がなければなりません. 脱がなくてもいい means 'don't have to', and 脱いではいけません means 'must not take off'.",
+        "fullSentence": "このへやにはいるときは、くつをぬがなければなりません。"
+      },
+      {
+        "id": "q_must_2",
+        "format": "fill",
+        "prompt": "私が全部準備しますから、あなたは何も持って＿＿＿よ。",
+        "choices": ["来なければなりません", "来てはいけません", "来なくてもいいです", "来なければいけません"],
+        "correctIndex": 2,
+        "solution": "'Because I'll prepare everything, you don't have to bring anything' → 来なくてもいいです (lack of obligation, not prohibition).",
+        "fullSentence": "わたしがぜんぶじゅんびしますから、あなたはなにももってこなくてもいいですよ。"
+      }
+    ]
+  }
+]

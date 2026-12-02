@@ -8,6 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, "data");
 const DIST_DIR = path.join(__dirname, "dist");
 const CARDS_PATH = path.join(DATA_DIR, "n4-cards.json");
+const GRAMMAR_PATH = path.join(DATA_DIR, "n4-grammar.json");
 const PROGRESS_PATH = path.join(DATA_DIR, "progress.json");
 const PORT = 4173;
 const HOST = "127.0.0.1";
@@ -62,6 +63,13 @@ function handleApi(req, res) {
 
   if (req.url === "/api/cards" && req.method === "GET") {
     const raw = fs.readFileSync(CARDS_PATH, "utf8");
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    res.end(raw);
+    return true;
+  }
+
+  if (req.url === "/api/grammar" && req.method === "GET") {
+    const raw = fs.readFileSync(GRAMMAR_PATH, "utf8");
     res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
     res.end(raw);
     return true;

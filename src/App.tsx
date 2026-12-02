@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Card, ProgressStore } from "./types";
+import type { Card, GrammarLesson, ProgressStore } from "./types";
 import {
   getSession,
   loadCards,
+  loadGrammar,
   loadProgress,
   logout,
   saveProgress,
@@ -10,37 +11,43 @@ import {
 import {
   applyReviewResult,
   getDueCards,
+  getDueGrammarLessons,
   getNewLessons,
   graduateLessonCard,
+  normalizeProgressStore,
   recordActivityStreak,
-  rolloverDailyStats,
 } from "./core/srs";
 import { Dashboard } from "./components/Dashboard";
 import { ReviewSession } from "./components/ReviewSession";
 import { LessonSession } from "./components/LessonSession";
 import { DeckBrowser } from "./components/DeckBrowser";
+import { GrammarSection } from "./components/GrammarSection";
 import { LoginScreen } from "./components/LoginScreen";
 import { setSoundEnabled } from "./core/sound";
 
-type Mode = "dashboard" | "review" | "lesson" | "browse";
+type Section = "kanji" | "grammar";
+type KanjiMode = "dashboard" | "review" | "lesson" | "browse";
 type AuthState = "checking" | "unauthenticated" | "authenticated";
 
 export function App() {
   const [authState, setAuthState] = useState<AuthState>("checking");
   const [authRequired, setAuthRequired] = useState(false);
   const [cards, setCards] = useState<Card[]>([]);
+  const [grammarLessons, setGrammarLessons] = useState<GrammarLesson[]>([]);
   const [store, setStore] = useState<ProgressStore | null>(null);
   const storeRef = useRef<ProgressStore | null>(null);
-  const [mode, setMode] = useState<Mode>("dashboard");
+  const [section, setSection] = useState<Section>("kanji");
+  const [mode, setMode] = useState<KanjiMode>("dashboard");
   const [sessionCards, setSessionCards] = useState<Card[]>([]);
   const [soundOn, setSoundOn] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const hydrateDeck = useCallback(() => {
     setError(null);
-    Promise.all([loadCards(), loadProgress()])
-      .then(([loadedCards, loadedStore]) => {
+    Promise.all([loadCards(), loadGrammar(), loadProgress()])
+      .then(([loadedCards, loadedGrammar, loadedStore]) => {
         setCards(loadedCards);
+        setGrammarLessons(loadedGrammar);
         storeRef.current = loadedStore;
         setStore(loadedStore);
       })
@@ -78,11 +85,15 @@ export function App() {
   const now = Date.now();
   const dueCards = useMemo(
     () => (store ? getDueCards(cards, store.cards, now) : []),
-    [cards, store, mode]
+    [cards, store, mode, section]
   );
   const lessonCards = useMemo(
     () => (store ? getNewLessons(cards, store, now) : []),
-    [cards, store, mode]
+    [cards, store, mode, section]
+  );
+  const dueGrammar = useMemo(
+    () => (store ? getDueGrammarLessons(grammarLessons, store.grammar, now) : []),
+    [grammarLessons, store, section]
   );
 
   const handleCardCompleted = (cardId: string, wrongCount: number) => {
@@ -116,6 +127,33 @@ export function App() {
     });
   };
 
+  const handleGrammarCompleted = (
+    lessonId: string,
+    wrongCount: number,
+    quizMode: "lesson" | "review" | "practice"
+  ) => {
+    if (quizMode === "practice") return null;
+    const prev = storeRef.current;
+    if (!prev) return { prevStage: 0, nextStage: 1 };
+
+    const ts = Date.now();
+    const grammarMap = prev.grammar ?? {};
+    const existing = grammarMap[lessonId];
+    const updated =
+      !existing || quizMode === "lesson"
+        ? graduateLessonCard(lessonId, ts)
+        : applyReviewResult(existing, lessonId, wrongCount, ts);
+    const withStreak = recordActivityStreak(prev.stats, ts);
+
+    commitStore({
+      ...prev,
+      grammar: { ...grammarMap, [lessonId]: updated },
+      stats: { ...withStreak, reviewsDone: withStreak.reviewsDone + 1 },
+    });
+
+    return { prevStage: existing?.stage ?? 0, nextStage: updated.stage };
+  };
+
   const handleUpdateDailyLimit = (dailyNewLimit: number) => {
     const prev = storeRef.current;
     if (!prev) return;
@@ -136,11 +174,7 @@ export function App() {
   };
 
   const handleImportProgress = (imported: ProgressStore) => {
-    const normalized: ProgressStore = {
-      ...imported,
-      stats: rolloverDailyStats(imported.stats, Date.now()),
-    };
-    commitStore(normalized);
+    commitStore(normalizeProgressStore(imported, Date.now()));
   };
 
   const handleLogout = async () => {
@@ -148,6 +182,7 @@ export function App() {
     storeRef.current = null;
     setStore(null);
     setMode("dashboard");
+    setSection("kanji");
     setAuthState("unauthenticated");
   };
 
@@ -179,6 +214,8 @@ export function App() {
       </div>
     );
   }
+
+  const showSectionTabs = section === "grammar" || mode === "dashboard";
 
   return (
     <div className="app-shell">
@@ -225,7 +262,33 @@ export function App() {
         </div>
       </header>
 
-      {mode === "dashboard" && (
+      {showSectionTabs && (
+        <nav className="section-tabs" aria-label="Study sections">
+          <button
+            className={`btn section-tab ${section === "kanji" ? "btn-primary" : ""}`}
+            onClick={() => {
+              setSection("kanji");
+              setMode("dashboard");
+            }}
+          >
+            Kanji &amp; Vocab
+            {dueCards.length > 0 && (
+              <span className="tab-count">{dueCards.length}</span>
+            )}
+          </button>
+          <button
+            className={`btn section-tab ${section === "grammar" ? "btn-orange" : ""}`}
+            onClick={() => setSection("grammar")}
+          >
+            N4 Grammar &amp; Exam
+            {dueGrammar.length > 0 && (
+              <span className="tab-count">{dueGrammar.length}</span>
+            )}
+          </button>
+        </nav>
+      )}
+
+      {section === "kanji" && mode === "dashboard" && (
         <Dashboard
           cards={cards}
           store={store}
@@ -245,7 +308,7 @@ export function App() {
         />
       )}
 
-      {mode === "browse" && (
+      {section === "kanji" && mode === "browse" && (
         <DeckBrowser
           cards={cards}
           progressMap={store.cards}
@@ -253,7 +316,7 @@ export function App() {
         />
       )}
 
-      {mode === "review" && (
+      {section === "kanji" && mode === "review" && (
         <ReviewSession
           cards={sessionCards}
           onCardCompleted={handleCardCompleted}
@@ -261,11 +324,20 @@ export function App() {
         />
       )}
 
-      {mode === "lesson" && (
+      {section === "kanji" && mode === "lesson" && (
         <LessonSession
           cards={sessionCards}
           onCardGraduated={handleCardGraduated}
           onExit={() => setMode("dashboard")}
+        />
+      )}
+
+      {section === "grammar" && (
+        <GrammarSection
+          lessons={grammarLessons}
+          grammarProgress={store.grammar ?? {}}
+          dueLessons={dueGrammar}
+          onLessonCompleted={handleGrammarCompleted}
         />
       )}
     </div>

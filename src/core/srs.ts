@@ -1,4 +1,10 @@
-import type { Card, CardProgress, DailyStats, ProgressStore } from "../types";
+import type {
+  Card,
+  CardProgress,
+  DailyStats,
+  GrammarLesson,
+  ProgressStore,
+} from "../types";
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -67,6 +73,7 @@ export function createEmptyProgressStore(nowMs = Date.now()): ProgressStore {
   return {
     version: 1,
     cards: {},
+    grammar: {},
     stats: {
       date: getStudyDateKey(nowMs),
       lessonsDone: 0,
@@ -76,6 +83,32 @@ export function createEmptyProgressStore(nowMs = Date.now()): ProgressStore {
     settings: {
       dailyNewLimit: 10,
       theme: "light",
+    },
+  };
+}
+
+/**
+ * Safely upgrades older deployed progress.json files (e.g. without `grammar` or `theme`)
+ * while preserving all existing card progress and streak stats.
+ */
+export function normalizeProgressStore(
+  raw: Partial<ProgressStore> | null | undefined,
+  nowMs = Date.now()
+): ProgressStore {
+  const empty = createEmptyProgressStore(nowMs);
+  if (!raw || typeof raw !== "object") return empty;
+
+  return {
+    version: 1,
+    cards: raw.cards && typeof raw.cards === "object" ? raw.cards : {},
+    grammar: raw.grammar && typeof raw.grammar === "object" ? raw.grammar : {},
+    stats: raw.stats ? rolloverDailyStats(raw.stats, nowMs) : empty.stats,
+    settings: {
+      dailyNewLimit:
+        typeof raw.settings?.dailyNewLimit === "number"
+          ? raw.settings.dailyNewLimit
+          : empty.settings.dailyNewLimit,
+      theme: raw.settings?.theme === "dark" ? "dark" : "light",
     },
   };
 }
@@ -179,4 +212,15 @@ export function getNewLessons(
   if (remainingToday === 0) return [];
 
   return cards.filter((card) => !store.cards[card.id]).slice(0, remainingToday);
+}
+
+export function getDueGrammarLessons(
+  lessons: GrammarLesson[],
+  grammarMap: Record<string, CardProgress> | undefined,
+  nowMs: number
+): GrammarLesson[] {
+  const map = grammarMap ?? {};
+  return lessons
+    .filter((lesson) => isCardDue(map[lesson.id], nowMs))
+    .sort((a, b) => (map[a.id]?.nextReviewAt ?? 0) - (map[b.id]?.nextReviewAt ?? 0));
 }

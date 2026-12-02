@@ -1,5 +1,5 @@
-import type { Card, ProgressStore } from "../types";
-import { createEmptyProgressStore, rolloverDailyStats } from "../core/srs";
+import type { Card, GrammarLesson, ProgressStore } from "../types";
+import { normalizeProgressStore } from "../core/srs";
 
 export interface SessionInfo {
   authenticated: boolean;
@@ -40,17 +40,17 @@ export async function loadCards(): Promise<Card[]> {
   return (await res.json()) as Card[];
 }
 
+export async function loadGrammar(): Promise<GrammarLesson[]> {
+  const res = await fetch("/api/grammar", { credentials: "same-origin" });
+  if (!res.ok) throw new Error(`Failed to load grammar (${res.status})`);
+  return (await res.json()) as GrammarLesson[];
+}
+
 export async function loadProgress(): Promise<ProgressStore> {
   const res = await fetch("/api/progress", { credentials: "same-origin" });
   if (!res.ok) throw new Error(`Failed to load progress (${res.status})`);
-  const data = (await res.json()) as { store: ProgressStore | null };
-  const now = Date.now();
-  if (!data.store) return createEmptyProgressStore(now);
-
-  return {
-    ...data.store,
-    stats: rolloverDailyStats(data.store.stats, now),
-  };
+  const data = (await res.json()) as { store: Partial<ProgressStore> | null };
+  return normalizeProgressStore(data.store, Date.now());
 }
 
 export async function saveProgress(store: ProgressStore): Promise<void> {

@@ -420,6 +420,126 @@ input {
   box-shadow: 0 6px 0 var(--blue-deep);
 }
 
+.card-stage.grammar {
+  background: var(--orange);
+  box-shadow: 0 6px 0 var(--orange-deep);
+}
+
+.section-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.section-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: rgba(0, 0, 0, 0.18);
+  color: inherit;
+}
+
+.grammar-topic-card {
+  text-align: left;
+  width: 100%;
+}
+
+.grammar-formula {
+  display: inline-block;
+  background: var(--eel);
+  border: 2px solid var(--swan);
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-weight: 700;
+}
+
+.exam-trap-box {
+  background: var(--orange-pale);
+  border: 2px solid var(--orange);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: var(--ink);
+}
+
+.grammar-example-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--eel);
+  border: 2px solid var(--swan);
+  border-radius: 12px;
+}
+
+.grammar-question-prompt {
+  font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.45;
+  margin: 4px auto 0;
+  max-width: 660px;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.choice-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--eel);
+  border: 2px solid var(--swan);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--wolf);
+}
+
+.choice-btn.choice-correct {
+  background: var(--owl-pale);
+  border-color: var(--owl);
+  box-shadow: 0 4px 0 var(--owl-deep);
+  color: var(--ink);
+  opacity: 1;
+}
+
+.choice-btn.choice-wrong {
+  background: var(--red-pale);
+  border-color: var(--red);
+  box-shadow: 0 4px 0 var(--red-deep);
+  color: var(--ink);
+  opacity: 1;
+  animation: input-shake 300ms ease-in-out;
+}
+
 .card-type-chip {
   display: inline-block;
   font-size: 0.78rem;
