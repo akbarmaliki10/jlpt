@@ -3,6 +3,7 @@ import type { CardProgress, GrammarLesson } from "../types";
 import { getStageInfo, isCardDue } from "../core/srs";
 import { SpeakButton } from "./SpeakButton";
 import { GrammarQuiz } from "./GrammarQuiz";
+import { FuriganaText } from "./FuriganaText";
 
 interface GrammarSectionProps {
   lessons: GrammarLesson[];
@@ -27,7 +28,10 @@ export function GrammarSection({
   onLessonCompleted,
 }: GrammarSectionProps) {
   const [view, setView] = useState<View>({ kind: "list" });
+  const [showFurigana, setShowFurigana] = useState(true);
   const now = Date.now();
+
+  const toggleFurigana = () => setShowFurigana((prev) => !prev);
 
   const buckets = {
     learning: 0,
@@ -47,6 +51,8 @@ export function GrammarSection({
       <GrammarQuiz
         lessons={view.lessons}
         mode={view.mode}
+        showFurigana={showFurigana}
+        onToggleFurigana={toggleFurigana}
         onLessonCompleted={onLessonCompleted}
         onExit={() => setView({ kind: "list" })}
       />
@@ -64,19 +70,31 @@ export function GrammarSection({
           <button className="btn" onClick={() => setView({ kind: "list" })}>
             ← All N4 Grammar
           </button>
-          <span
-            className={`pill ${
-              stageInfo.bucket === "new" ? "pill-wolf" : "pill-green"
-            }`}
-          >
-            {stageInfo.label}
-          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <button
+              className="btn"
+              style={{ padding: "5px 10px", fontSize: "0.82rem" }}
+              onClick={toggleFurigana}
+            >
+              {showFurigana ? "Furigana: On" : "Furigana: Off"}
+            </button>
+            <span
+              className={`pill ${
+                stageInfo.bucket === "new" ? "pill-wolf" : "pill-green"
+              }`}
+            >
+              {stageInfo.label}
+            </span>
+          </div>
         </div>
 
         <div className="card-stage grammar">
           <span className="card-type-chip">JLPT N4 Grammar Lesson</span>
-          <h1 className="card-prompt" style={{ fontSize: "clamp(2rem, 5vw, 3rem)" }}>
-            {lesson.pattern}
+          <h1
+            className="card-prompt"
+            style={{ fontSize: "clamp(2rem, 5vw, 3rem)", lineHeight: 1.5 }}
+          >
+            <FuriganaText text={lesson.pattern} enabled={showFurigana} />
           </h1>
           <div className="prompt-question">{lesson.title}</div>
         </div>
@@ -84,24 +102,31 @@ export function GrammarSection({
         <div className="panel" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div>
             <div className="grammar-section-label">Formation</div>
-            <div className="grammar-formula">{lesson.formation}</div>
+            <div className="grammar-formula">
+              <FuriganaText text={lesson.formation} enabled={showFurigana} />
+            </div>
           </div>
           <div>
             <div className="grammar-section-label">How It Works</div>
-            <p className="grammar-explanation">{lesson.summary}</p>
+            <p className="grammar-explanation">
+              <FuriganaText text={lesson.summary} enabled={showFurigana} />
+            </p>
           </div>
           {lesson.keyPoints && lesson.keyPoints.length > 0 && (
             <div>
               <div className="grammar-section-label">Key Points &amp; Tips</div>
               <ul className="grammar-key-points">
                 {lesson.keyPoints.map((point, i) => (
-                  <li key={i}>{point}</li>
+                  <li key={i}>
+                    <FuriganaText text={point} enabled={showFurigana} />
+                  </li>
                 ))}
               </ul>
             </div>
           )}
           <div className="exam-trap-box">
-            <strong>⚠️ JLPT N4 Exam Trap:</strong> {lesson.examTrap}
+            <strong>⚠️ JLPT N4 Exam Trap:</strong>{" "}
+            <FuriganaText text={lesson.examTrap} enabled={showFurigana} />
           </div>
         </div>
 
@@ -110,10 +135,16 @@ export function GrammarSection({
           {lesson.examples.map((ex, i) => (
             <div key={i} className="grammar-example-row">
               <div>
-                <div style={{ fontWeight: 800, fontSize: "1.05rem" }}>{ex.jp}</div>
-                <div className="muted">{ex.reading}</div>
-                <div style={{ marginTop: 2 }}>{ex.en}</div>
-                {ex.note && <div className="grammar-example-note">💡 {ex.note}</div>}
+                <div className="grammar-example-jp">
+                  <FuriganaText text={ex.jp} enabled={showFurigana} />
+                </div>
+                {!showFurigana && <div className="muted">{ex.reading}</div>}
+                <div style={{ marginTop: 4 }}>{ex.en}</div>
+                {ex.note && (
+                  <div className="grammar-example-note">
+                    💡 <FuriganaText text={ex.note} enabled={showFurigana} />
+                  </div>
+                )}
               </div>
               <SpeakButton text={ex.reading} />
             </div>
@@ -189,7 +220,16 @@ export function GrammarSection({
       </div>
 
       <div className="panel">
-        <strong>Grammar SRS Progress</strong>
+        <div className="topbar">
+          <strong>Grammar SRS Progress</strong>
+          <button
+            className="btn"
+            style={{ padding: "5px 10px", fontSize: "0.82rem" }}
+            onClick={toggleFurigana}
+          >
+            {showFurigana ? "Furigana: On" : "Furigana: Off"}
+          </button>
+        </div>
         <div className="srs-bar">
           <div className="srs-pill">
             <strong>{buckets.learning}</strong>
@@ -240,8 +280,8 @@ export function GrammarSection({
                   <span className={`pill ${stageClass}`}>{stageInfo.label}</span>
                 </div>
               </div>
-              <div className="deck-card-prompt" style={{ fontSize: "1.35rem" }}>
-                {lesson.pattern}
+              <div className="deck-card-prompt" style={{ fontSize: "1.35rem", lineHeight: 1.7 }}>
+                <FuriganaText text={lesson.pattern} enabled={showFurigana} />
               </div>
               <div className="deck-card-meaning">{lesson.title}</div>
               <div className="deck-card-notes">

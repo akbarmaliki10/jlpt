@@ -9,6 +9,7 @@ import {
 } from "../core/sound";
 import { Confetti } from "./Confetti";
 import { SpeakButton } from "./SpeakButton";
+import { FuriganaText } from "./FuriganaText";
 
 interface QuizEntry {
   lesson: GrammarLesson;
@@ -18,6 +19,8 @@ interface QuizEntry {
 interface GrammarQuizProps {
   lessons: GrammarLesson[];
   mode: "lesson" | "review" | "practice";
+  showFurigana: boolean;
+  onToggleFurigana: () => void;
   onLessonCompleted: (
     lessonId: string,
     wrongCount: number,
@@ -29,6 +32,8 @@ interface GrammarQuizProps {
 export function GrammarQuiz({
   lessons,
   mode,
+  showFurigana,
+  onToggleFurigana,
   onLessonCompleted,
   onExit,
 }: GrammarQuizProps) {
@@ -214,9 +219,18 @@ export function GrammarQuiz({
         <button className="btn" onClick={onExit}>
           ← N4 Grammar
         </button>
-        <span className="muted">
-          Questions: {passedIds.size}/{totalQuestions} · Queue: {queue.length}
-        </span>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <button
+            className="btn"
+            style={{ padding: "5px 10px", fontSize: "0.82rem" }}
+            onClick={onToggleFurigana}
+          >
+            {showFurigana ? "Furigana: On" : "Furigana: Off"}
+          </button>
+          <span className="muted">
+            Questions: {passedIds.size}/{totalQuestions} · Queue: {queue.length}
+          </span>
+        </div>
       </div>
 
       <div className="progress-track">
@@ -234,7 +248,9 @@ export function GrammarQuiz({
             ? "★ JLPT N4 Sentence Order"
             : "JLPT N4 Grammar Fill-in-the-Blank"}
         </span>
-        <div className="grammar-question-prompt">{current.question.prompt}</div>
+        <div className="grammar-question-prompt">
+          <FuriganaText text={current.question.prompt} enabled={showFurigana} />
+        </div>
         <div className="prompt-question">
           {current.question.format === "star"
             ? "Pick the option that belongs in the ★ slot"
@@ -258,7 +274,9 @@ export function GrammarQuiz({
               onClick={() => handleSelect(idx)}
             >
               <span className="choice-num">{idx + 1}</span>
-              <span>{choice}</span>
+              <span>
+                <FuriganaText text={choice} enabled={showFurigana} />
+              </span>
             </button>
           );
         })}
@@ -284,8 +302,10 @@ export function GrammarQuiz({
             </div>
           </div>
 
-          <div style={{ marginBottom: 6 }}>
-            <strong>Pattern:</strong> {current.lesson.pattern} ({current.lesson.title})
+          <div style={{ marginBottom: 6, lineHeight: 1.85 }}>
+            <strong>Pattern:</strong>{" "}
+            <FuriganaText text={current.lesson.pattern} enabled={showFurigana} /> (
+            {current.lesson.title})
           </div>
           {current.question.translation && (
             <div style={{ marginBottom: 8 }}>
@@ -293,7 +313,8 @@ export function GrammarQuiz({
             </div>
           )}
           <div className="grammar-solution-text">
-            <strong>Explanation:</strong> {current.question.solution}
+            <strong>Explanation:</strong>{" "}
+            <FuriganaText text={current.question.solution} enabled={showFurigana} />
           </div>
 
           <div className="topbar" style={{ marginTop: 12 }}>

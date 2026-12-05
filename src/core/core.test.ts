@@ -26,6 +26,11 @@ import {
   createReviewSession,
   getSessionProgress,
 } from "./queue";
+import {
+  annotateFurigana,
+  findUnannotatedKanji,
+  toKanaReading,
+} from "./furigana";
 
 const sampleCards: Card[] = [
   { id: "k_食", type: "kanji", prompt: "食", readings: ["しょく", "た"], meanings: ["eat", "food"] },
@@ -283,5 +288,50 @@ describe("N4 Grammar Deck & Older JSON Backward Compatibility", () => {
     expect(getDueGrammarLessons(lessons, grammarProgress, now).map((l) => l.id)).toEqual([
       lessons[0].id,
     ]);
+  });
+});
+
+describe("Grammar Furigana Annotation", () => {
+  it("annotates context-sensitive kanji readings accurately", () => {
+    expect(toKanaReading("来る")).toBe("くる");
+    expect(toKanaReading("来ません")).toBe("きません");
+    expect(toKanaReading("来ない")).toBe("こない");
+    expect(toKanaReading("来月")).toBe("らいげつ");
+    expect(toKanaReading("駅に着いたら")).toBe("えきについたら");
+    expect(toKanaReading("シャツを着て")).toBe("シャツをきて");
+    expect(toKanaReading("友達の話では")).toBe("ともだちのはなしでは");
+    expect(toKanaReading("日本語を話す")).toBe("にほんごをはなす");
+
+    // Keeps okurigana outside <ruby>
+    expect(annotateFurigana("食べる")).toEqual([
+      { type: "ruby", base: "食", reading: "た" },
+      { type: "text", text: "べる" },
+    ]);
+  });
+
+  it("covers every kanji in n4-grammar.json and matches every example reading", () => {
+    const lessons = grammarData as GrammarLesson[];
+    for (const lesson of lessons) {
+      const texts = [
+        lesson.pattern,
+        lesson.formation,
+        lesson.summary,
+        lesson.examTrap,
+        ...(lesson.keyPoints ?? []),
+        ...lesson.examples.flatMap((ex) => [ex.jp, ex.note ?? ""]),
+        ...lesson.questions.flatMap((q) => [q.prompt, ...q.choices, q.solution]),
+      ];
+
+      for (const text of texts) {
+        expect(
+          findUnannotatedKanji(text),
+          `Missing furigana in lesson ${lesson.id}: ${text}`
+        ).toEqual([]);
+      }
+
+      for (const ex of lesson.examples) {
+        expect(toKanaReading(ex.jp)).toBe(ex.reading);
+      }
+    }
   });
 });

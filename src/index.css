@@ -462,19 +462,37 @@ input {
   margin-bottom: 6px;
 }
 
+.furigana {
+  ruby-position: over;
+  ruby-align: center;
+}
+
+.furigana rt {
+  font-size: 0.56em;
+  font-weight: 600;
+  color: var(--wolf);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.card-stage .furigana rt {
+  color: rgba(255, 255, 255, 0.88);
+}
+
 .grammar-formula {
   display: block;
   background: var(--eel);
   border: 2px solid var(--swan);
   border-radius: 10px;
-  padding: 8px 12px;
+  padding: 10px 12px;
   font-weight: 700;
-  line-height: 1.6;
+  line-height: 2;
 }
 
 .grammar-explanation {
   margin: 0;
-  line-height: 1.65;
+  line-height: 1.9;
 }
 
 .grammar-key-points {
@@ -482,19 +500,25 @@ input {
   padding-left: 20px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  line-height: 1.6;
+  gap: 8px;
+  line-height: 1.9;
+}
+
+.grammar-example-jp {
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 2;
 }
 
 .grammar-example-note {
   margin-top: 6px;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--wolf);
-  line-height: 1.5;
+  line-height: 1.85;
 }
 
 .grammar-solution-text {
-  line-height: 1.65;
+  line-height: 1.95;
 }
 
 .exam-trap-box {
@@ -503,7 +527,7 @@ input {
   border-radius: 12px;
   padding: 12px 14px;
   color: var(--ink);
-  line-height: 1.6;
+  line-height: 1.9;
 }
 
 .grammar-example-row {
@@ -511,7 +535,7 @@ input {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: var(--eel);
   border: 2px solid var(--swan);
   border-radius: 12px;
@@ -520,7 +544,7 @@ input {
 .grammar-question-prompt {
   font-size: clamp(1.35rem, 3.6vw, 1.85rem);
   font-weight: 800;
-  line-height: 1.45;
+  line-height: 1.9;
   margin: 4px auto 0;
   max-width: 660px;
 }
@@ -537,7 +561,8 @@ input {
   gap: 12px;
   text-align: left;
   padding: 14px 16px;
-  font-size: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.85;
   color: var(--ink);
 }
 
