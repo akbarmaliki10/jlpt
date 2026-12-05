@@ -52,6 +52,7 @@ export interface GrammarExample {
   jp: string;
   reading: string;
   en: string;
+  note?: string;
 }
 
 export interface GrammarQuestion {
@@ -60,6 +61,7 @@ export interface GrammarQuestion {
   prompt: string;
   choices: [string, string, string, string];
   correctIndex: number;
+  translation?: string;
   solution: string;
   fullSentence: string;
 }
@@ -70,6 +72,7 @@ export interface GrammarLesson {
   title: string;
   formation: string;
   summary: string;
+  keyPoints?: string[];
   examTrap: string;
   examples: GrammarExample[];
   questions: GrammarQuestion[];

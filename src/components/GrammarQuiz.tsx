@@ -287,8 +287,13 @@ export function GrammarQuiz({
           <div style={{ marginBottom: 6 }}>
             <strong>Pattern:</strong> {current.lesson.pattern} ({current.lesson.title})
           </div>
-          <div>
-            <strong>Solution:</strong> {current.question.solution}
+          {current.question.translation && (
+            <div style={{ marginBottom: 8 }}>
+              <strong>Meaning:</strong> {current.question.translation}
+            </div>
+          )}
+          <div className="grammar-solution-text">
+            <strong>Explanation:</strong> {current.question.solution}
           </div>
 
           <div className="topbar" style={{ marginTop: 12 }}>

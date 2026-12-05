@@ -81,14 +81,25 @@ export function GrammarSection({
           <div className="prompt-question">{lesson.title}</div>
         </div>
 
-        <div className="panel" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <div className="panel" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div>
-            <strong>Formation:</strong>{" "}
-            <span className="grammar-formula">{lesson.formation}</span>
+            <div className="grammar-section-label">Formation</div>
+            <div className="grammar-formula">{lesson.formation}</div>
           </div>
           <div>
-            <strong>Usage:</strong> {lesson.summary}
+            <div className="grammar-section-label">How It Works</div>
+            <p className="grammar-explanation">{lesson.summary}</p>
           </div>
+          {lesson.keyPoints && lesson.keyPoints.length > 0 && (
+            <div>
+              <div className="grammar-section-label">Key Points &amp; Tips</div>
+              <ul className="grammar-key-points">
+                {lesson.keyPoints.map((point, i) => (
+                  <li key={i}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="exam-trap-box">
             <strong>⚠️ JLPT N4 Exam Trap:</strong> {lesson.examTrap}
           </div>
@@ -102,6 +113,7 @@ export function GrammarSection({
                 <div style={{ fontWeight: 800, fontSize: "1.05rem" }}>{ex.jp}</div>
                 <div className="muted">{ex.reading}</div>
                 <div style={{ marginTop: 2 }}>{ex.en}</div>
+                {ex.note && <div className="grammar-example-note">💡 {ex.note}</div>}
               </div>
               <SpeakButton text={ex.reading} />
             </div>
